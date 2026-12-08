@@ -10,6 +10,7 @@ public class ChatClientConfig {
     @Bean
     public ChatClient getChatClient(ChatClient.Builder builder )
     {
-        return builder.build();
+        return builder.
+                build();
     }
 }
