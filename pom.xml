@@ -77,6 +77,15 @@
 				<artifactId>spring-ai-starter-vector-store-pgvector</artifactId>
 			</dependency>
 
+			<!-- PDF Reader -->
+			<dependency>
+				<groupId>org.springframework.ai</groupId>
+				<artifactId>spring-ai-pdf-document-reader</artifactId>
+
+			</dependency>
+
+
+
 			<!-- Lombok -->
 			<dependency>
 				<groupId>org.projectlombok</groupId>

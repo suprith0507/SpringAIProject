@@ -2,6 +2,7 @@ package com.spring.LearnSpringAI;
 
 import com.spring.LearnSpringAI.services.ChatService;
 import com.spring.LearnSpringAI.services.EmbeddingAndVectorService;
+import com.spring.LearnSpringAI.services.RAGService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -15,6 +16,9 @@ class LearnSpringAiApplicationTests {
 
 	@Autowired
 	EmbeddingAndVectorService embeddingAndVectorService;
+
+	@Autowired
+	RAGService ragService;
 	@Test
 	void getJoke() {
 		System.out.println(chatService.getJoke("Human beings"));
@@ -45,6 +49,20 @@ class LearnSpringAiApplicationTests {
 		{
 			System.out.println(i);
 		}
+	}
+
+	@Test
+	void askAI()
+	{
+		var response= ragService.askAI("tell me about coding shuttle");
+
+		System.out.println(response);
+	}
+
+	@Test
+	void StorePDFDocChunkEmbeddingsOnce(){
+
+		ragService.StorePDFDocChunkEmbeddingsOnce();
 	}
 
 }
