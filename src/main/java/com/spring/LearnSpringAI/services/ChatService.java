@@ -15,6 +15,7 @@ public class ChatService {
 
     private final ChatClient chatClient;
 
+
     public String getJoke(String matter){
 //     method1A: passing user prompt alone and sticking to content() method to get the string output
 
@@ -56,6 +57,6 @@ public class ChatService {
         //using entity to map the response to custom entity
 
       var response=  chatClient.prompt().user("give me a joke about "+matter).call().entity(CustomChatResponse.class);
-      return response.getJokeText();
+      return response.jokeText(); // since CustomChatResponse is a record we dont have to use getfield() only field() is enough
     }
 }
