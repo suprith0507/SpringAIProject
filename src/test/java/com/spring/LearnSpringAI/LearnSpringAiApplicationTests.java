@@ -1,9 +1,11 @@
 package com.spring.LearnSpringAI;
 
+import com.spring.LearnSpringAI.services.ChatMemoryRAGService;
 import com.spring.LearnSpringAI.services.ChatService;
 import com.spring.LearnSpringAI.services.EmbeddingAndVectorService;
 import com.spring.LearnSpringAI.services.RAGService;
 import org.junit.jupiter.api.Test;
+import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
@@ -19,6 +21,9 @@ class LearnSpringAiApplicationTests {
 
 	@Autowired
 	RAGService ragService;
+
+	@Autowired
+	ChatMemoryRAGService chatMemoryRAGService;
 	@Test
 	void getJoke() {
 		System.out.println(chatService.getJoke("Human beings"));
@@ -64,5 +69,14 @@ class LearnSpringAiApplicationTests {
 
 		ragService.StorePDFDocChunkEmbeddingsOnce();
 	}
+
+	@Test
+	void askAIThroughAdvisors(){
+
+		System.out.println(chatMemoryRAGService.askAIThroughAdvisorChain("can you tell me about Gaming","suprith123"));
+
+	}
+
+
 
 }
