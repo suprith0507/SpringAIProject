@@ -1,9 +1,6 @@
 package com.spring.LearnSpringAI;
 
-import com.spring.LearnSpringAI.services.ChatMemoryRAGService;
-import com.spring.LearnSpringAI.services.ChatService;
-import com.spring.LearnSpringAI.services.EmbeddingAndVectorService;
-import com.spring.LearnSpringAI.services.RAGService;
+import com.spring.LearnSpringAI.services.*;
 import org.junit.jupiter.api.Test;
 import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,6 +21,9 @@ class LearnSpringAiApplicationTests {
 
 	@Autowired
 	ChatMemoryRAGService chatMemoryRAGService;
+
+	@Autowired
+    WeatherTools weatherTools; //AOP works only if we are using objects. here spring injects a proxy of weathertools as it is intercepted.
 	@Test
 	void getJoke() {
 		System.out.println(chatService.getJoke("Human beings"));
@@ -73,7 +73,13 @@ class LearnSpringAiApplicationTests {
 	@Test
 	void askAIThroughAdvisors(){
 
-		System.out.println(chatMemoryRAGService.askAIThroughAdvisorChain("can you tell me about Gaming","suprith123"));
+		System.out.println(chatMemoryRAGService.askAIThroughAdvisorChain("can you tell me about weather in London","suprith123"));
+
+	}
+	@Test
+	void testAOP(){
+
+		System.out.println(weatherTools.getWeatherDetails("London"));
 
 	}
 
